@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api import accounts, auth
+from app.api import accounts, auth, transactions
 from app.config import get_settings
 from app.db import init_db
 
@@ -22,6 +22,7 @@ def on_startup() -> None:
 
 app.include_router(auth.router)
 app.include_router(accounts.router)
+app.include_router(transactions.router)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 @app.get("/")
