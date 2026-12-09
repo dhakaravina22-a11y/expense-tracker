@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">Expense Tracker</div>
+      <nav id="nav" class="nav hidden">
+        <button data-view="dashboard">Dashboard</button>
+        <button data-view="accounts">Accounts</button>
+        <button data-view="import">Import</button>
+        <button data-view="review">Review</button>
+        <button data-view="budgets">Budgets</button>
+        <button data-view="reports">Reports</button>
+        <button id="logoutBtn" class="ghost">Sign out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="authView" class="panel">
+        <h1>Sign in</h1>
+        <p class="lede">Private local tracker — upload statements, categorise without AI, track budgets.</p>
+        <div class="auth-grid">
+          <form id="loginForm" class="stack">
+            <h2>Login</h2>
+            <label>Email <input name="email" type="email" required /></label>
+            <label>Password <input name="password" type="password" required /></label>
+            <button type="submit">Login</button>
+          </form>
+          <form id="registerForm" class="stack">
+            <h2>Sign up</h2>
+            <label>Full name <input name="full_name" required /></label>
+            <label>Email <input name="email" type="email" required /></label>
+            <label>Password <input name="password" type="password" minlength="6" required /></label>
+            <label>Role
+              <select name="role">
+                <option value="ACCOUNT_HOLDER">Account Holder</option>
+                <option value="HOUSEHOLD_VIEWER">Household Viewer</option>
+              </select>
+            </label>
+            <label>Household owner email (viewers)
+              <input name="household_owner_email" type="email" placeholder="optional for holders" />
+            </label>
+            <button type="submit">Create account</button>
+          </form>
+        </div>
+        <p id="authError" class="error"></p>
+      </section>
+
+      <section id="dashboardView" class="panel hidden"></section>
+      <section id="accountsView" class="panel hidden"></section>
+      <section id="importView" class="panel hidden"></section>
+      <section id="reviewView" class="panel hidden"></section>
+      <section id="budgetsView" class="panel hidden"></section>
+      <section id="reportsView" class="panel hidden"></section>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
